@@ -1,0 +1,15 @@
+生成自本机最终文件；qsch 的 B 源计数为 0，即没有行为级 B 源。
+
+数据集：Spot-6 是本项目自建的合成数据集（不是 MNIST，也不是公开数据集）；data/spot6_data.npz，生成器 data/spot6_gen.py，随机种子 20260101；训练 3600（每类 600），测试 900（每类 150）；重跑生成器得到的四个数组与原文件完全一致。
+
+mlp_16x4x6.qsch             207915 B  B_symbol=0  control=False  counts={'V': 26, 'E': 42, 'D': 14, 'R': 201}
+mlp_16x4x6.cir                6746 B  B_symbol=0  control=False  counts={}
+cnn_4x4x6.qsch              333605 B  B_symbol=0  control=False  counts={'V': 18, 'E': 88, 'D': 32, 'R': 296}
+cnn_4x4x6.cir                12369 B  B_symbol=0  control=False  counts={}
+residual_16x4x6.qsch        296482 B  B_symbol=0  control=False  counts={'V': 26, 'E': 30, 'D': 8, 'R': 392}
+residual_16x4x6.cir          12913 B  B_symbol=0  control=True  counts={}
+residual_16x4x6_qspice.cir    10504 B  B_symbol=0  control=False  counts={}
+
+MLP: 24/24 (QSPICE numeric validation)
+CNN: 60/60 (QSPICE, 6 classes x 10 samples)
+Residual: 900/900 (ngspice); qsch netlist/connection checks passed
